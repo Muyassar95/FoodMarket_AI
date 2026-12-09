@@ -532,14 +532,13 @@ La réussite du nouveau téléchargement EUR reste à confirmer.
 | Indicateur | Résultat |
 |---|---|
 | Référentiel global de céréales | Environ 25 000 |
-| Nombre de relevés internationaux | À renseigner |
-| Taux historiques récupérés | À renseigner |
-| Devises converties | À renseigner |
-| Pays couverts | À renseigner |
-| Relevés convertis en USD | À renseigner |
-| Relevés non convertis | À renseigner |
-| Taux de réussite des conversions | À renseigner |
-| Anomalies de conversion | À renseigner |
+| Nombre de relevés internationaux | 2127 |
+| Devises converties | 27 |
+| Pays couverts | 42 |
+| Relevés convertis en USD | 1808 |
+| Relevés non convertis | 1 |
+| Taux de réussite des conversions | 99,95% |
+| Anomalies de conversion | 1 |
 
 ### 5. Contrôles qualité
 
