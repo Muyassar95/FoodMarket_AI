@@ -463,3 +463,137 @@ Les comparaisons entre magasins restent également dépendantes des produits, p�
 - **Rigueur analytique :** distinction entre résultats exploitables et données insuffisantes.
 
 ---
+
+## J13 — Currency Intelligence & conversion historique en USD
+
+**Date :** 9 décembre 2026  
+**Notebook :** `13_conversion_monetaire_usd.ipynb`  
+**Technologies :** Python, Pandas, DuckDB, SQL, API REST, JSON, Parquet, Plotly, Streamlit  
+**Statut :** Pipeline développé — validation finale à confirmer.
+
+### 1. Objectifs
+
+- Internationaliser les comparaisons tarifaires grâce à une devise commune : le dollar américain (USD).
+- Automatiser l'acquisition des taux de change historiques.
+- Construire une dimension monétaire réutilisable à grande échelle.
+- Préparer la normalisation des prix en USD/kg au J14.
+- Limiter les appels API grâce à un système de cache local.
+
+### 2. Travaux réalisés et préparés
+
+**Data Engineering :**
+
+- Exploitation des observations tarifaires internationales du J12.
+- Identification des couples devise-date nécessaires.
+- Utilisation de l'API Frankfurter v2 pour récupérer les taux historiques.
+- Mise en place d'un cache local JSON.
+- Nettoyage et transformation des taux de change.
+- Construction d'une dimension monétaire avec DuckDB.
+- Découpage automatique des périodes de téléchargement par année.
+
+**SQL avancé et Pricing Intelligence :**
+
+- Introduction de la jointure temporelle `ASOF LEFT JOIN`.
+- Association de chaque observation au dernier taux historique disponible.
+- Conversion des prix originaux en USD.
+- Préparation de la conversion des prix de référence hors promotion.
+- Conservation des montants et devises d'origine.
+- Contrôle de l'ancienneté des taux utilisés.
+
+**Data Visualization et Business Intelligence :**
+
+- Analyse du taux de réussite des conversions par devise.
+- Visualisation de l'évolution historique des taux de change.
+- Cartographie mondiale de la couverture monétaire.
+- Préparation du module Currency Intelligence dans Streamlit.
+
+### 3. Problème technique et correction
+
+**Erreur rencontrée :** HTTP 422 — Unprocessable Entity avec la devise EUR.
+
+**Période concernée :** du 26 février 2019 au 1er novembre 2026.
+
+**Cause probable :** dépassement de la durée maximale autorisée par Frankfurter pour une requête journalière utilisant le paramètre `expand=providers`.
+
+**Correction proposée :**
+
+- Découpage automatique des périodes historiques par année.
+- Téléchargement indépendant de chaque période.
+- Conservation des réponses dans le cache JSON.
+- Gestion des exceptions sans interrompre l'ensemble du pipeline.
+- Possibilité de relancer uniquement les téléchargements manquants.
+
+**Bénéfices attendus :** amélioration de la robustesse, de la reproductibilité et de la maintenabilité du pipeline.
+
+La réussite du nouveau téléchargement EUR reste à confirmer.
+
+### 4. Résultats et indicateurs
+
+| Indicateur | Résultat |
+|---|---|
+| Référentiel global de céréales | Environ 25 000 |
+| Nombre de relevés internationaux | À renseigner |
+| Taux historiques récupérés | À renseigner |
+| Devises converties | À renseigner |
+| Pays couverts | À renseigner |
+| Relevés convertis en USD | À renseigner |
+| Relevés non convertis | À renseigner |
+| Taux de réussite des conversions | À renseigner |
+| Anomalies de conversion | À renseigner |
+
+### 5. Contrôles qualité
+
+- Vérification de l'unicité des couples devise-date.
+- Contrôle des taux positifs et finis.
+- Conservation des observations sans taux disponible.
+- Interdiction d'utiliser un taux postérieur à la date du relevé.
+- Application d'un seuil maximal de sept jours entre la date du taux et celle du relevé.
+- Vérification de la conservation du nombre d'observations après jointure.
+- Conservation de la précision numérique des taux.
+
+### 6. Livrables
+
+**Notebook :**
+
+- `notebooks/13_conversion_monetaire_usd.ipynb`
+
+**Tables et indicateurs :**
+
+- `data/processed/dim_taux_change_j13.parquet`
+- `data/processed/fact_prix_usd_j13.parquet`
+- `data/processed/j13_kpi_fx.parquet`
+- `data/processed/j13_stats_taux.parquet`
+- `data/processed/j13_stats_devises.parquet`
+- `data/processed/j13_stats_statuts.parquet`
+- `data/processed/j13_stats_pays.parquet`
+- `data/processed/j13_erreurs_fx.parquet`
+
+**Cache, visualisations et application :**
+
+- `data/interim/fx_cache/`
+- `reports/figures/j13_*.html`
+- `app_j8.py`
+
+La disponibilité effective de ces livrables reste à confirmer après exécution complète.
+
+### 7. Compétences mobilisées
+
+- Python et automatisation des traitements.
+- Acquisition de données via API REST.
+- Gestion des erreurs HTTP et mise en cache.
+- SQL avancé et jointures temporelles.
+- Data Engineering et modélisation dimensionnelle.
+- Traitement des séries temporelles.
+- Normalisation monétaire internationale.
+- Big Data Engineering.
+- Data Visualization et Business Intelligence.
+
+### 8. Limites méthodologiques
+
+- La couverture historique dépend des devises disponibles auprès des fournisseurs.
+- Les conversions en USD ne tiennent pas compte des différences de pouvoir d'achat entre pays.
+- Les observations sans taux fiable restent non converties.
+- Les prix des produits ne sont pas encore normalisés au kilogramme.
+- Les données collaboratives ne garantissent pas une représentativité des marchés nationaux.
+
+---
