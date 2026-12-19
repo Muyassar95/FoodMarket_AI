@@ -596,3 +596,67 @@ La disponibilité effective de ces livrables reste à confirmer après exécutio
 - Les données collaboratives ne garantissent pas une représentativité des marchés nationaux.
 
 ---
+
+## J14 — Normalisation internationale des prix alimentaires en USD/kg
+
+**Date :** 19 décembre 2026
+
+### Objectifs
+
+- Standardiser les quantités des produits alimentaires en kilogrammes.
+- Exploiter les prix convertis en dollars américains au J13.
+- Construire un indicateur de prix comparable entre produits, marques et pays.
+- Renforcer la fiabilité des données avant les analyses statistiques et le Machine Learning.
+
+### Travaux réalisés
+
+- Exploitation de la base des céréales issue d'Open Food Facts.
+- Utilisation des relevés de prix Open Prices convertis en USD.
+- Extraction automatique des quantités avec Python et les expressions régulières (Regex).
+- Conversion des grammes, kilogrammes, onces et livres en kilogrammes.
+- Traitement des conditionnements multiples.
+- Identification des quantités manquantes, ambiguës ou atypiques.
+- Jointure des données produits et prix avec SQL et DuckDB.
+- Calcul du prix normalisé en USD/kg.
+- Détection des prix atypiques par la méthode de l'écart interquartile (IQR).
+- Construction d'indicateurs de qualité et de couverture des données.
+- Agrégation mensuelle des prix comparables.
+- Enrichissement du dashboard interactif Streamlit et Plotly.
+
+### Indicateur principal
+
+Prix normalisé (USD/kg) = Prix converti en USD / Quantité du produit en kg
+
+Cet indicateur permet de comparer des produits présentant différents
+conditionnements et différentes devises d'origine.
+
+### Livrables
+
+- `dim_quantites_j14.parquet`
+- `fact_prix_normalises_j14.parquet`
+- `seuils_prix_j14.parquet`
+- `j14_prix_mensuels.parquet`
+- `j14_kpi.parquet`
+- `j14_stats_pays.parquet`
+- `j14_anomalies.parquet`
+- `j14_quantites_a_corriger.csv`
+
+### Limites méthodologiques
+
+- Certaines quantités restent manquantes ou difficiles à interpréter.
+- Certains pays disposent d'un nombre insuffisant de relevés.
+- Les prix atypiques sont signalés et ne sont pas systématiquement supprimés.
+- Les données Open Prices ne garantissent pas une représentativité nationale.
+- La conversion en USD ne tient pas compte des différences de pouvoir d'achat.
+- Les comparaisons internationales nécessitent des produits et des périodes comparables.
+
+### Compétences développées
+
+- Data Engineering et traitement de données volumineuses.
+- Nettoyage et standardisation des données.
+- Programmation Python réutilisable.
+- Manipulation avancée de données avec SQL.
+- Statistiques descriptives et détection d'anomalies.
+- Pricing Intelligence internationale.
+- Data Visualisation.
+
